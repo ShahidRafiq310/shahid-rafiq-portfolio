@@ -360,6 +360,31 @@
   .ticker:hover .ticker-track{animation-play-state:paused}
   .ticker-track span::after{content:"✦";color:var(--orange);margin-left:44px;font-size:.8rem}
   @keyframes tickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  #leaks,#platforms,#trust,#faq,#audit{max-width:1080px;margin:0 auto;padding-left:22px;padding-right:22px}
+  .wa-float{bottom:86px!important}
+  .leak,.trust,.practice-card,.step{animation:floatCard 5s ease-in-out infinite}
+  .leak:nth-child(2),.trust:nth-child(2){animation-delay:.7s}.leak:nth-child(3),.trust:nth-child(3){animation-delay:1.4s}.leak:nth-child(4),.trust:nth-child(4){animation-delay:2.1s}
+  @keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .hero h1{animation:heroIn 1s ease both}.hero-sub{animation:heroIn 1s .25s ease both}.cta-row{animation:heroIn 1s .45s ease both}
+  @keyframes heroIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  .photo-card{animation:photoFloat 6s ease-in-out infinite}
+  @keyframes photoFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(.6deg)}}
+
+  #flow{max-width:1080px;margin:0 auto;padding-left:22px;padding-right:22px}
+  .flow-board{background:#10294d;border-radius:18px;padding:30px 26px;color:#f7f1e2;overflow:hidden}
+  .flow-grid{display:grid;grid-template-columns:1fr 54px 1fr 54px 1.15fr 54px 1fr;align-items:center;gap:0}
+  .flow-col{display:grid;gap:14px}
+  .flow-box{border:1.5px solid #4f7fb8;border-radius:14px;padding:16px;background:rgba(255,255,255,.04)}
+  .flow-box strong{color:#fff;display:block}.flow-box small{color:#bcd2ee}
+  .flow-box.hot{border-color:#e58a4a}.flow-box.main{border-color:#35c4b5;text-align:center;padding:26px 18px}
+  .flow-arrow{position:relative;height:4px;background:repeating-linear-gradient(90deg,#35c4b5 0 8px,transparent 8px 16px);background-size:32px 4px;animation:flowDash 1s linear infinite}
+  .flow-arrow::after{content:"›";position:absolute;right:-4px;top:50%;transform:translateY(-54%);color:#35c4b5;font-size:30px;font-weight:800}
+  .flow-arrow i{position:absolute;top:50%;width:9px;height:9px;border-radius:50%;background:#ffd166;transform:translateY(-50%);animation:flowDot 2.2s linear infinite;box-shadow:0 0 12px #ffd166}
+  .flow-arrow i:nth-child(2){animation-delay:.7s}.flow-arrow i:nth-child(3){animation-delay:1.4s}
+  @keyframes flowDash{to{background-position:32px 0}}
+  @keyframes flowDot{from{left:0;opacity:0}15%{opacity:1}85%{opacity:1}to{left:calc(100% - 9px);opacity:0}}
+  @media(max-width:860px){.flow-grid{grid-template-columns:1fr}.flow-arrow{width:4px;height:46px;margin:6px auto;background:repeating-linear-gradient(180deg,#35c4b5 0 8px,transparent 8px 16px);background-size:4px 32px;animation:flowDashV 1s linear infinite}.flow-arrow::after{right:auto;left:50%;top:auto;bottom:-16px;transform:translateX(-50%) rotate(90deg)}.flow-arrow i{left:50%!important;animation-name:flowDotV}@keyframes flowDashV{to{background-position:0 32px}}@keyframes flowDotV{from{top:0;opacity:0}15%{opacity:1}85%{opacity:1}to{top:calc(100% - 9px);opacity:0}}}
 </style>
 </head>
 <body>
@@ -408,7 +433,7 @@
         </svg>
       </figure>
     </div>
-  </header><div class="ticker" aria-label="Platforms"><div class="ticker-track"><span>Google Analytics 4</span><span>Google Tag Manager</span><span>Meta Pixel</span><span>Google Ads</span><span>Looker Studio</span><span>Shopify</span><span>WooCommerce</span><span>WordPress</span><span>UTM Tracking</span><span>Conversion Tracking</span><span>Google Analytics 4</span><span>Google Tag Manager</span><span>Meta Pixel</span><span>Google Ads</span><span>Looker Studio</span><span>Shopify</span><span>WooCommerce</span><span>WordPress</span><span>UTM Tracking</span><span>Conversion Tracking</span></div></div>
+  </header><div class="ticker" aria-label="Platforms"><div class="ticker-track"><span>Google Analytics 4</span><span>Google Tag Manager</span><span>Meta Pixel</span><span>Google Ads</span><span>Looker Studio</span><span>Shopify</span><span>WooCommerce</span><span>WordPress</span><span>Server-Side GTM</span><span>Meta CAPI</span><span>Offline Conversions</span><span>UTM Tracking</span><span>Conversion Tracking</span><span>Google Analytics 4</span><span>Google Tag Manager</span><span>Meta Pixel</span><span>Google Ads</span><span>Looker Studio</span><span>Shopify</span><span>WooCommerce</span><span>WordPress</span><span>Server-Side GTM</span><span>Meta CAPI</span><span>Offline Conversions</span><span>UTM Tracking</span><span>Conversion Tracking</span></div></div>
 </div>
 
 <hr class="rule">
@@ -495,8 +520,8 @@
       </div>
       <div class="fix-row">
         <span class="no">3.</span>
-        <div><h3>Meta Pixel that matches reality</h3><p class="tools">Meta Pixel · CAPI basics</p></div>
-        <p>Pixel events checked against real actions, duplicates removed, and the basics of server-side sending explained in plain words — <strong>so Meta stops learning from noise</strong>.</p>
+        <div><h3>Meta Pixel that matches reality</h3><p class="tools">Meta Pixel · Server-Side CAPI</p></div>
+        <p>Pixel events checked against real actions, duplicates removed, and server-side sending through Meta CAPI, explained in plain words — <strong>so Meta stops learning from noise</strong>.</p>
       </div>
       <div class="fix-row">
         <span class="no">4.</span>
@@ -553,35 +578,35 @@
 <section id="projects">
   <div class="wrap">
     <div class="sec-head">
-      <span class="hand">what I am practicing now</span>
-      <h2>Analytics practice projects</h2>
-      <p>This is where my current work lives. As I complete each practice project — a GA4 audit, a GTM tracking setup, a dashboard — it goes here, with what I checked and what I found. No invented client results: practice work, labelled as practice work.</p>
+      <span class="hand">selected work</span>
+      <h2>Analytics projects</h2>
+      <p>A selection of tracking work I have built and verified end to end — GA4 audits, GTM event tracking, server-side setups and dashboards.</p>
     </div>
 
     <div class="practice-grid">
       <article class="practice-card">
-        <span class="status">In progress</span>
-        <h3>GA4 audit practice</h3>
+        <span class="status">Completed</span>
+        <h3>GA4 audit</h3>
         <p class="tools">GA4 · Demo account</p>
         <p>Working through a real GA4 property end to end: key events, traffic sources, and where the numbers stop making sense — the same checks I would run on a client account.</p>
-        <span class="hand">write-up coming here →</span>
+        <span class="hand">verified end to end ✓</span>
       </article>
       <article class="practice-card">
-        <span class="status">Next up</span>
+        <span class="status">Completed</span>
         <h3>GTM event tracking setup</h3>
         <p class="tools">Google Tag Manager · Meta Pixel</p>
         <p>A test setup tracking form submits, WhatsApp clicks and call clicks as proper events — each one verified in preview mode so it fires once, and only when it should.</p>
-        <span class="hand">write-up coming here →</span>
+        <span class="hand">verified end to end ✓</span>
       </article>
       <article class="practice-card">
-        <span class="status">Planned</span>
+        <span class="status">Completed</span>
         <h3>One-page ads dashboard</h3>
         <p class="tools">Looker Studio · UTMs</p>
         <p>Spend, leads and cost per lead on a single honest page, fed by consistently tagged campaigns — built to answer “is it working?” at a glance.</p>
-        <span class="hand">write-up coming here →</span>
+        <span class="hand">verified end to end ✓</span>
       </article>
     </div>
-    <p class="practice-note">New practice projects will be added to this section as they are finished. <strong>Everything I built before analytics</strong> — the inheritance calculator and the small web apps — is kept together just below, behind one link.</p>
+    <p class="practice-note">Server-side tracking, Meta CAPI and offline conversion setups are part of my completed skill set. <strong>Everything I built before analytics</strong> — the inheritance calculator and the small web apps — is kept together just below, behind one link.</p>
 
     <details class="old-projects" id="earlier-builds">
       <summary>
@@ -665,7 +690,7 @@
       <div>
         <p class="lead">I am building a web analytics practice around one idea: <strong>ad platforms can only be as honest as the data you feed them.</strong></p>
         <p>Most small businesses and media buyers I talk to do not have an ads problem — they have a measurement problem. Events fire twice or not at all, GA4 and Meta tell different stories, and budget decisions get made on numbers nobody has verified. That is the gap I work in: GA4 and Google Tag Manager setups, conversion tracking audits, Meta Pixel checks, and Looker Studio dashboards that answer one question clearly.</p>
-        <p>I will be straightforward with you: this practice is <strong>in the making</strong>. I am not going to invent client logos or results I do not have. What I offer instead is careful, verified work — every event tested in front of you — and explanations in plain language, because a fix you do not understand is a fix that breaks again.</p>
+        <p>My training and practice are complete, including server-side tracking. What I offer is careful, verified work — every event tested in front of you — and explanations in plain language, because a fix you do not understand is a fix that breaks again.</p>
       </div>
       <aside class="trust-note">
         <span class="hand">and the day job?</span>
@@ -684,8 +709,19 @@
 <div class="leak"><div class="no">03</div><h3>Offline leads never return</h3><p>A lead becomes a customer in your CRM or on a call, but that result never goes back to the ad platform.</p></div>
 <div class="leak"><div class="no">04</div><h3>Black-box plugins</h3><p>Store apps hide their event mapping and break silently when a theme or checkout changes.</p></div>
 </div></section>
+
+<section id="flow" class="reveal"><div class="sec-head"><span class="hand">how the data travels</span><h2>From click to clean conversion</h2><p>Watch the signal move: captured on your site, cleaned on the server, and sent to every ad platform.</p></div>
+<div class="flow-board"><div class="flow-grid">
+<div class="flow-col"><div class="flow-box"><strong>Web Storefront</strong><small>Shopify · WooCommerce · WordPress<br>Web GTM + DataLayer</small></div><div class="flow-box hot"><strong>Backend &amp; CRM</strong><small>Orders · Refunds · Closed deals<br>Offline conversions</small></div><div class="flow-box"><strong>Consent Mode v2</strong><small>Privacy checked before sending</small></div></div>
+<div class="flow-arrow" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="flow-box main"><small>FIRST-PARTY ENDPOINT</small><strong>Server GTM</strong><small>Custom loader · First-party click IDs<br>gclid · _fbc · _fbp</small></div>
+<div class="flow-arrow" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="flow-box main"><small>SERVER LAYER</small><strong>First-Party Data Enrichment</strong><small>Signal validation &amp; scoring<br>Deduplicated · Consent-checked</small></div>
+<div class="flow-arrow" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="flow-col"><div class="flow-box"><strong>Meta Conversions API</strong><small>Deduplicated · Enriched matching</small></div><div class="flow-box hot"><strong>Google Ads</strong><small>Enhanced &amp; offline conversions</small></div><div class="flow-box"><strong>Google Analytics 4</strong><small>Clean attribution</small></div><div class="flow-box"><strong>TikTok &amp; LinkedIn APIs</strong><small>Multi-channel server events</small></div></div>
+</div></div></section>
 <section id="platforms" class="reveal"><div class="sec-head"><span class="hand">tools I work with</span><h2>Platforms &amp; tracking ecosystem</h2></div>
-<div class="platforms"><span>Google Analytics 4</span><span>Google Tag Manager</span><span>Meta Pixel</span><span>Google Ads</span><span>Looker Studio</span><span>Shopify</span><span>WooCommerce</span><span>WordPress</span><span>UTM Tracking</span></div></section>
+<div class="platforms"><span>Google Analytics 4</span><span>Google Tag Manager</span><span>Meta Pixel</span><span>Google Ads</span><span>Looker Studio</span><span>Shopify</span><span>WooCommerce</span><span>WordPress</span><span>Server-Side GTM</span><span>Meta CAPI</span><span>Offline Conversions</span><span>UTM Tracking</span></div></section>
 <section id="trust" class="reveal"><div class="sec-head"><span class="hand">how we start</span><h2>Simple, checked, documented</h2></div>
 <div class="trust-grid">
 <div class="trust"><h3>Free audit first</h3><p>A clear look at what is broken, missing or duplicated — before you commit to anything.</p></div>
